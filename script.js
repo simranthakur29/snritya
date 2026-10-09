@@ -65,6 +65,10 @@ if (contactForm) {
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(booking)
 			});
+			const contentType = response.headers.get('content-type') || '';
+			if (!contentType.includes('application/json')) {
+				throw new Error('The booking service is not deployed correctly yet. Please try again later or email us directly.');
+			}
 			const result = await response.json();
 
 			if (!response.ok) throw new Error(result.message || 'Your enquiry could not be sent. Please try again.');

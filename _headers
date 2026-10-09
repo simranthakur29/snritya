@@ -1,0 +1,14 @@
+/index.html
+  Cache-Control: no-cache
+/classes.html
+  Cache-Control: no-cache
+/studio.html
+  Cache-Control: no-cache
+/gallery.html
+  Cache-Control: no-cache
+/contact.html
+  Cache-Control: no-cache
+/script.js
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache

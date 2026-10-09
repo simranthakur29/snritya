@@ -175,9 +175,10 @@ async function handleStaticFile(pathname, response) {
 
 	try {
 		const file = await readFile(filePath);
+		const extension = extname(filePath).toLowerCase();
 		response.writeHead(200, {
-			'Content-Type': mimeTypes.get(extname(filePath).toLowerCase()) || 'application/octet-stream',
-			'Cache-Control': extname(filePath) === '.html' ? 'no-cache' : 'public, max-age=86400'
+			'Content-Type': mimeTypes.get(extension) || 'application/octet-stream',
+			'Cache-Control': ['.html', '.js', '.css'].includes(extension) ? 'no-cache' : 'public, max-age=86400'
 		});
 		response.end(file);
 	} catch {
