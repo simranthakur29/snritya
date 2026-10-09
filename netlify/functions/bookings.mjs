@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { createBookingEmail } from '../../email-template.mjs';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const recipient = process.env.BOOKING_TO_EMAIL;
@@ -22,16 +23,6 @@ function jsonResponse(statusCode, message, extra = {}) {
 			'X-Content-Type-Options': 'nosniff'
 		}
 	});
-}
-
-function escapeHtml(value) {
-	return value.replace(/[&<>"']/g, (character) => ({
-		'&': '&amp;',
-		'<': '&lt;',
-		'>': '&gt;',
-		'"': '&quot;',
-		"'": '&#39;'
-	})[character]);
 }
 
 function isAllowedOrigin(origin, context) {
@@ -111,10 +102,7 @@ export default async (request, context) => {
 		return jsonResponse(503, 'Online enquiries are not configured yet. Please email us directly.', { ok: false });
 	}
 
-	const safeName = escapeHtml(name);
-	const safeEmail = escapeHtml(email);
-	const safeInterest = escapeHtml(interest);
-	const safeMessage = escapeHtml(message || 'No additional message.').replace(/\r?\n/g, '<br>');
+	const emailContent = createBookingEmail({ name, email, interest, message });
 	let result;
 
 	try {
@@ -122,9 +110,7 @@ export default async (request, context) => {
 			from,
 			to: [recipient],
 			replyTo: email,
-			subject: `Dance class enquiry: ${interest}`,
-			text: `Name: ${name}\nEmail: ${email}\nClass: ${interest}\n\n${message || 'No additional message.'}`,
-			html: `<h2>New Snritya class enquiry</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Class:</strong> ${safeInterest}</p><p><strong>Message:</strong><br>${safeMessage}</p>`
+			...emailContent
 		});
 	} catch {
 		return jsonResponse(502, 'Email delivery is temporarily unavailable. Please try again.', { ok: false });

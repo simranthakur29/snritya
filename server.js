@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resend } from 'resend';
+import { createBookingEmail } from './email-template.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.PORT || 3000);
@@ -74,16 +75,6 @@ async function readJsonBody(request) {
 	return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
-function escapeHtml(value) {
-	return value.replace(/[&<>"']/g, (character) => ({
-		'&': '&amp;',
-		'<': '&lt;',
-		'>': '&gt;',
-		'"': '&quot;',
-		"'": '&#39;'
-	})[character]);
-}
-
 async function handleBooking(request, response) {
 	if (request.method !== 'POST') {
 		response.setHeader('Allow', 'POST');
@@ -131,10 +122,7 @@ async function handleBooking(request, response) {
 		return sendJson(response, 503, { message: 'Online enquiries are not configured yet. Please email us directly.' });
 	}
 
-	const safeName = escapeHtml(name);
-	const safeEmail = escapeHtml(email);
-	const safeInterest = escapeHtml(interest);
-	const safeMessage = escapeHtml(message || 'No additional message.').replace(/\r?\n/g, '<br>');
+	const emailContent = createBookingEmail({ name, email, interest, message });
 	let result;
 
 	try {
@@ -142,9 +130,7 @@ async function handleBooking(request, response) {
 			from: process.env.RESEND_FROM_EMAIL,
 			to: [bookingRecipient],
 			replyTo: email,
-			subject: `Dance class enquiry: ${interest}`,
-			text: `Name: ${name}\nEmail: ${email}\nClass: ${interest}\n\n${message || 'No additional message.'}`,
-			html: `<h2>New Snritya class enquiry</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Class:</strong> ${safeInterest}</p><p><strong>Message:</strong><br>${safeMessage}</p>`,
+			...emailContent,
 			idempotencyKey: `booking/${randomUUID()}`
 		});
 	} catch {

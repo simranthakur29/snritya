@@ -56,7 +56,11 @@ if (contactForm) {
 
 		const formData = new FormData(contactForm);
 		const booking = Object.fromEntries(formData.entries());
+		const buttonLabel = submitButton.firstChild;
 		submitButton.disabled = true;
+		submitButton.setAttribute('aria-busy', 'true');
+		buttonLabel.nodeValue = 'Sending enquiry... ';
+		formNote.dataset.state = 'sending';
 		formNote.textContent = 'Sending your enquiry...';
 
 		try {
@@ -74,11 +78,15 @@ if (contactForm) {
 			if (!response.ok) throw new Error(result.message || 'Your enquiry could not be sent. Please try again.');
 
 			contactForm.reset();
+			formNote.dataset.state = 'success';
 			formNote.textContent = 'Enquiry sent. We’ll be in touch soon.';
 		} catch (error) {
+			formNote.dataset.state = 'error';
 			formNote.textContent = error.message || 'Connection problem. Please try again shortly.';
 		} finally {
 			submitButton.disabled = false;
+			submitButton.removeAttribute('aria-busy');
+			buttonLabel.nodeValue = 'Send an enquiry ';
 		}
 	});
 }
