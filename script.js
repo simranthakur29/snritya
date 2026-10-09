@@ -47,24 +47,35 @@ const contactForm = document.querySelector('.contact-form');
 
 if (contactForm) {
 	const formNote = contactForm.querySelector('.form-note');
+	const submitButton = contactForm.querySelector('button[type="submit"]');
 
-	contactForm.addEventListener('submit', (event) => {
+	contactForm.addEventListener('submit', async (event) => {
 		event.preventDefault();
 
 		if (!contactForm.reportValidity()) return;
 
 		const formData = new FormData(contactForm);
-		const name = formData.get('name').trim();
-		const email = formData.get('email').trim();
-		const interest = formData.get('interest');
-		const message = formData.get('message').trim();
-		const subject = encodeURIComponent(`Dance class enquiry: ${interest}`);
-		const body = encodeURIComponent(
-			`Hi Snritya Dance School,\n\nI'd love to know more about ${interest}.\n\nName: ${name}\nEmail: ${email}\n${message ? `A little more: ${message}\n` : ''}\nLooking forward to hearing from you!`
-		);
+		const booking = Object.fromEntries(formData.entries());
+		submitButton.disabled = true;
+		formNote.textContent = 'Sending your enquiry...';
 
-		formNote.textContent = 'Your email app is opening with your enquiry ready to send.';
-		window.location.href = `mailto:hello@snrityastudio.in?subject=${subject}&body=${body}`;
+		try {
+			const response = await fetch('/api/bookings', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(booking)
+			});
+			const result = await response.json();
+
+			if (!response.ok) throw new Error(result.message || 'Your enquiry could not be sent. Please try again.');
+
+			contactForm.reset();
+			formNote.textContent = 'Enquiry sent. We’ll be in touch soon.';
+		} catch (error) {
+			formNote.textContent = error.message || 'Connection problem. Please try again shortly.';
+		} finally {
+			submitButton.disabled = false;
+		}
 	});
 }
 
