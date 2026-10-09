@@ -3,10 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snritya Dance School</title>
+    <meta name="theme-color" content="#f7f3ec">
+    <meta name="description" content="Find your rhythm at Nritya Studio. Joyful dance classes in Kathak, contemporary, hip-hop, salsa and more, for every level.">
+    <title>Snritya Dance School | Find Your Rhythm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    ?
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+        <a class="brand" href="index.html" aria-label="Snritya Dance School home">
+            <span class="brand-mark" aria-hidden="true">s<span>.</span></span>
+            <span class="brand-name">snritya<span>dance school</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+            <span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+            <a href="classes.html">Classes</a>
+            <a href="studio.html">Our studio</a>
+            <a href="gallery.html">Gallery</a>
+            <a class="nav-cta" href="contact.html">Book a trial <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-line"></span> A little room to move</p>
+                <h1 id="hero-title">Find your<br><em>own rhythm.</em></h1>
+                <p class="hero-intro">Come as you are. Leave a little more you. Discover dance classes made for real life, real people, and the joy of moving.</p>
+                <div class="hero-actions">
+                    <a class="button button-dark" href="classes.html">Explore our classes <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="studio.html">Get to know us <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-note"><span class="note-star" aria-hidden="true">✳</span><span>Good music.<br>Good people. All levels.</span></div>
+            </div>
+            <div class="hero-art" aria-label="Dancer in motion">
+                <div class="hero-sun"></div>
+                <div class="hero-ring hero-ring-one"></div>
+                <div class="hero-ring hero-ring-two"></div>
+                <img class="hero-dancer" src="assets/img/hero.png" alt="Contemporary dancer moving freely">
+                <span class="hero-stamp">MOVE<br>WITH<br>FEELING</span>
+                <span class="hero-side-note">MOVE · FEEL · CONNECT</span>
+            </div>
+            <a class="scroll-cue" href="#classes" aria-label="Scroll to classes"><span></span> SCROLL TO FEEL IT</a>
+        </section>
+
+        <section class="ticker" aria-label="Our dance styles">
+            <div class="ticker-track"><span>Kathak</span><i>✳</i><span>Hip-hop</span><i>✳</i><span>Contemporary</span><i>✳</i><span>Salsa</span><i>✳</i><span>Bhangra</span><i>✳</i><span>Ballet</span><i>✳</i><span>Kathak</span><i>✳</i><span>Hip-hop</span><i>✳</i><span>Contemporary</span><i>✳</i><span>Salsa</span><i>✳</i><span>Bhangra</span><i>✳</i><span>Ballet</span><i>✳</i></div>
+        </section>
+
+        <section class="section classes-section" id="classes">
+            <div class="section-heading">
+                <div><p class="eyebrow">Your kind of movement</p><h2>Pick a feeling.<br><em>Find your class.</em></h2></div>
+                <p class="section-aside">From your very first step to your next big stage moment, there’s a place for you here.</p>
+            </div>
+            <div class="class-filters" role="group" aria-label="Filter classes by style">
+                <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All classes</button>
+                <button class="filter-button" type="button" data-filter="indian" aria-pressed="false">Indian classical</button>
+                <button class="filter-button" type="button" data-filter="urban" aria-pressed="false">Urban &amp; modern</button>
+                <button class="filter-button" type="button" data-filter="social" aria-pressed="false">Social</button>
+            </div>
+            <div class="class-grid">
+                <article class="class-card class-card-featured" data-style="indian">
+                    <div class="class-image class-image-coral"><span class="class-number">01</span><img src="assets/img/dance/kathak.png" alt="Kathak dancer in a graceful pose" loading="lazy"></div>
+                    <div class="class-card-info"><div><h3>Kathak</h3><p>Stories told in every step</p></div><a href="#contact" aria-label="Enquire about Kathak">↗</a></div>
+                </article>
+                <article class="class-card" data-style="urban">
+                    <div class="class-image class-image-lime"><span class="class-number">02</span><img src="assets/img/dance/hip-hop.png" alt="Hip-hop dancer ready to move" loading="lazy"></div>
+                    <div class="class-card-info"><div><h3>Hip-hop</h3><p>Find your groove</p></div><a href="#contact" aria-label="Enquire about hip-hop">↗</a></div>
+                </article>
+                <article class="class-card" data-style="urban">
+                    <div class="class-image class-image-blue"><span class="class-number">03</span><img src="assets/img/dance/contemporary.png" alt="Contemporary dancer in a flowing pose" loading="lazy"></div>
+                    <div class="class-card-info"><div><h3>Contemporary</h3><p>Move beyond the steps</p></div><a href="#contact" aria-label="Enquire about contemporary dance">↗</a></div>
+                </article>
+                <article class="class-card" data-style="social">
+                    <div class="class-image class-image-yellow"><span class="class-number">04</span><img src="assets/img/dance/salsa.png" alt="Salsa dancers sharing a joyful moment" loading="lazy"></div>
+                    <div class="class-card-info"><div><h3>Salsa</h3><p>Two feet, one happy heart</p></div><a href="#contact" aria-label="Enquire about salsa">↗</a></div>
+                </article>
+                <article class="class-card" data-style="indian">
+                    <div class="class-image class-image-pink"><span class="class-number">05</span><img src="assets/img/dance/bhangra.png" alt="Bhangra dancer celebrating the beat" loading="lazy"></div>
+                    <div class="class-card-info"><div><h3>Bhangra</h3><p>Bring the big energy</p></div><a href="#contact" aria-label="Enquire about bhangra">↗</a></div>
+                </article>
+                <article class="class-card" data-style="urban">
+                    <div class="class-image class-image-lavender"><span class="class-number">06</span><img src="assets/img/dance/ballet.png" alt="Ballet dancer practicing a pose" loading="lazy"></div>
+                    <div class="class-card-info"><div><h3>Ballet</h3><p>Strength in every line</p></div><a href="#contact" aria-label="Enquire about ballet">↗</a></div>
+                </article>
+            </div>
+            <p class="filter-empty" hidden>No classes in this category just yet. Try another style.</p>
+            <div class="classes-foot"><span>New here? You’re in exactly the right place.</span><a href="#contact" class="text-link">Try your first class <span aria-hidden="true">↗</span></a></div>
+        </section>
+
+        <section class="story-section" id="story">
+            <div class="story-image-wrap"><img src="assets/img/about.png" alt="Dancer finding her flow in the studio" loading="lazy"><span class="story-image-caption">A SPACE TO BE FULLY YOURSELF</span><span class="story-asterisk" aria-hidden="true">✳</span></div>
+            <div class="story-copy"><p class="eyebrow">More than a dance studio</p><h2>We believe<br>movement is<br><em>for everyone.</em></h2><p>Not just the naturally bendy. Not just the ones who started at five. Not just the ones with the “right” body or the “right” rhythm.</p><p>Snritya is a space for the beautiful, messy, joyful act of showing up and moving anyway. Around here, progress beats perfection every time.</p><a class="button button-outline" href="#contact">Come meet your people <span aria-hidden="true">↗</span></a><div class="story-stat"><strong>All<span> levels</span></strong><span>start right<br>where you are</span><span class="stat-divider"></span><strong>All<span> heart</span></strong><span>progress over<br>perfection</span></div></div>
+        </section>
+
+        <section class="teachers-section section" id="approach">
+            <div class="section-heading"><div><p class="eyebrow">A good room to grow in</p><h2>A little guidance.<br><em>A lot of room.</em></h2></div><p class="section-aside">Learn the steps, find your pace, and make a little space for joy along the way.</p></div>
+            <div class="teacher-grid">
+                <article class="teacher-card"><div class="teacher-photo teacher-photo-rose"><img src="assets/img/gallery/3.jpg" alt="A dancer practicing in a group class" loading="lazy"><span class="teacher-index">START HERE</span></div><p class="teacher-style">YOUR FIRST CLASS</p><h3>Start where you are</h3><p class="teacher-bio">No auditions, no pressure. Bring your curiosity and we’ll help you find your first step.</p></article>
+                <article class="teacher-card"><div class="teacher-photo teacher-photo-sky"><img src="assets/img/gallery/4.jpg" alt="Dancers learning together in the studio" loading="lazy"><span class="teacher-index">FIND YOUR PACE</span></div><p class="teacher-style">YOUR OWN JOURNEY</p><h3>Grow at your pace</h3><p class="teacher-bio">Build confidence one class at a time, with room to practice and make every move your own.</p></article>
+                <article class="teacher-card"><div class="teacher-photo teacher-photo-peach"><img src="assets/img/gallery/2.jpg" alt="A dance class moving together" loading="lazy"><span class="teacher-index">MOVE TOGETHER</span></div><p class="teacher-style">YOUR NEW PEOPLE</p><h3>Better together</h3><p class="teacher-bio">Share the music, celebrate small wins, and meet people who are happy you showed up.</p></article>
+            </div>
+        </section>
+
+        <section class="quote-section" aria-label="A note from Snritya"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Somewhere between the first beat and the last, you remember what it feels like to move just for you.</blockquote><div class="quote-byline"><span class="quote-rule"></span> THE SNRITYA WAY</div></section>
+
+        <section class="gallery-section section" id="gallery">
+            <div class="section-heading"><div><p class="eyebrow">Little moments, big feelings</p><h2>Life at the<br><em>studio.</em></h2></div><p class="section-aside">A few snapshots from the dance floor.</p></div>
+            <div class="gallery-grid">
+                <figure class="gallery-item gallery-tall"><img src="assets/img/gallery/1.jpg" alt="A student dancing at the studio" loading="lazy"><figcaption>Finding the feeling</figcaption></figure>
+                <figure class="gallery-item gallery-wide"><img src="assets/img/gallery/2.jpg" alt="Dancers enjoying class together" loading="lazy"><figcaption>Better, together</figcaption></figure>
+                <figure class="gallery-item"><img src="assets/img/gallery/3.jpg" alt="A moment from a dance class" loading="lazy"><figcaption>Little wins</figcaption></figure>
+                <figure class="gallery-item"><img src="assets/img/gallery/4.jpg" alt="Studio rehearsal in progress" loading="lazy"><figcaption>In the making</figcaption></figure>
+                <figure class="gallery-item gallery-wide"><img src="assets/img/gallery/5.jpg" alt="A joyful studio performance" loading="lazy"><figcaption>Made of movement</figcaption></figure>
+                <figure class="gallery-item"><img src="assets/img/gallery/6.jpg" alt="Dancers celebrating after class" loading="lazy"><figcaption>Our kind of after class</figcaption></figure>
+            </div>
+        </section>
+
+        <section class="faq-contact" id="contact">
+            <div class="faq-column"><p class="eyebrow">A few things you might wonder</p><h2>Good questions.<br><em>Easy answers.</em></h2>
+                <details class="faq-item"><summary>Do I need dance experience?</summary><p>Not one bit. We have beginner-friendly classes across styles, and our teachers are great at meeting you exactly where you are.</p></details>
+                <details class="faq-item"><summary>What should I wear to my first class?</summary><p>Comfortable clothes you can move in and a water bottle. We’ll let you know if a particular class has special footwear or clothing needs.</p></details>
+                <details class="faq-item"><summary>Can I try a class before joining?</summary><p>Absolutely. Tell us what you’re curious about in the form and we’ll help you find a trial class that fits.</p></details>
+                <details class="faq-item"><summary>Where are you located?</summary><p>Send us an enquiry and we’ll share the studio address and class timings with you.</p></details>
+            </div>
+            <div class="contact-column"><div class="contact-heading"><p class="eyebrow">Your first step starts here</p><h2>Come say<br><em>hello.</em></h2><p>Curious about a class? Tell us a little and we’ll help you find your feet.</p></div>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-row"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="What should we call you?" required></div>
+                    <div class="form-row"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+                    <div class="form-row"><label for="interest">I’m curious about</label><select id="interest" name="interest" required><option value="" selected disabled>Choose a dance style</option><option>Kathak</option><option>Hip-hop</option><option>Contemporary</option><option>Salsa</option><option>Bhangra</option><option>Ballet</option><option>Not sure yet</option></select></div>
+                    <div class="form-row"><label for="message">Anything else? <span>(optional)</span></label><textarea id="message" name="message" rows="2" placeholder="Tell us what you’re looking for..."></textarea></div>
+                    <button class="button button-lime" type="submit">Send an enquiry <span aria-hidden="true">↗</span></button>
+                    <p class="form-note" id="form-note" aria-live="polite">We’ll open your email app with your message ready to go.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">s<span>.</span></span><span class="brand-name">snritya<span>dance school</span></span></a>
+        <p>Move a little closer to yourself.</p>
+        <div class="footer-links"><a href="mailto:hello@snrityastudio.in">hello@snrityastudio.in</a><a href="#top">Back to top ↑</a></div>
+        <span class="footer-copy">© 2026 Snritya Dance School · Made with feeling</span>
+    </footer>
 </body>
 </html>

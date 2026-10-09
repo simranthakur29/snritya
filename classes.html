@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f3ec">
+    <meta name="description" content="Explore Kathak, hip-hop, contemporary, salsa, bhangra and ballet classes at Snritya Dance School.">
+    <title>Dance Classes | Snritya Dance School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+        <a class="brand" href="index.html" aria-label="Snritya Dance School home"><span class="brand-mark" aria-hidden="true">s<span>.</span></span><span class="brand-name">snritya<span>dance school</span></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="classes.html" aria-current="page">Classes</a><a href="studio.html">Our studio</a><a href="gallery.html">Gallery</a><a class="nav-cta" href="contact.html">Book a trial <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main">
+        <section class="page-intro"><p class="eyebrow">Your kind of movement</p><h1>Pick a feeling.<br><em>Find your class.</em></h1><p>From your very first step to your next big stage moment, there’s a place for you here.</p></section>
+        <section class="section classes-section" id="classes">
+            <div class="class-filters" role="group" aria-label="Filter classes by style"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All classes</button><button class="filter-button" type="button" data-filter="indian" aria-pressed="false">Indian classical</button><button class="filter-button" type="button" data-filter="urban" aria-pressed="false">Urban &amp; modern</button><button class="filter-button" type="button" data-filter="social" aria-pressed="false">Social</button></div>
+            <div class="class-grid">
+                <article class="class-card" data-style="indian"><div class="class-image class-image-coral"><span class="class-number">01</span><img src="assets/img/dance/kathak.png" alt="Kathak dancer in a graceful pose"></div><div class="class-card-info"><div><h2>Kathak</h2><p>Stories told in every step</p></div><a href="contact.html" aria-label="Enquire about Kathak">↗</a></div></article>
+                <article class="class-card" data-style="urban"><div class="class-image class-image-lime"><span class="class-number">02</span><img src="assets/img/dance/hip-hop.png" alt="Hip-hop dancer ready to move"></div><div class="class-card-info"><div><h2>Hip-hop</h2><p>Find your groove</p></div><a href="contact.html" aria-label="Enquire about hip-hop">↗</a></div></article>
+                <article class="class-card" data-style="urban"><div class="class-image class-image-blue"><span class="class-number">03</span><img src="assets/img/dance/contemporary.png" alt="Contemporary dancer in a flowing pose"></div><div class="class-card-info"><div><h2>Contemporary</h2><p>Move beyond the steps</p></div><a href="contact.html" aria-label="Enquire about contemporary dance">↗</a></div></article>
+                <article class="class-card" data-style="social"><div class="class-image class-image-yellow"><span class="class-number">04</span><img src="assets/img/dance/salsa.png" alt="Salsa dancers sharing a joyful moment"></div><div class="class-card-info"><div><h2>Salsa</h2><p>Two feet, one happy heart</p></div><a href="contact.html" aria-label="Enquire about salsa">↗</a></div></article>
+                <article class="class-card" data-style="indian"><div class="class-image class-image-pink"><span class="class-number">05</span><img src="assets/img/dance/bhangra.png" alt="Bhangra dancer celebrating the beat"></div><div class="class-card-info"><div><h2>Bhangra</h2><p>Bring the big energy</p></div><a href="contact.html" aria-label="Enquire about bhangra">↗</a></div></article>
+                <article class="class-card" data-style="urban"><div class="class-image class-image-lavender"><span class="class-number">06</span><img src="assets/img/dance/ballet.png" alt="Ballet dancer practicing a pose"></div><div class="class-card-info"><div><h2>Ballet</h2><p>Strength in every line</p></div><a href="contact.html" aria-label="Enquire about ballet">↗</a></div></article>
+            </div>
+            <p class="filter-empty" hidden>No classes in this category just yet. Try another style.</p>
+            <div class="classes-foot"><span>New here? You’re in exactly the right place.</span><a href="contact.html" class="text-link">Try your first class <span aria-hidden="true">↗</span></a></div>
+        </section>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">s<span>.</span></span><span class="brand-name">snritya<span>dance school</span></span></a><p>Move a little closer to yourself.</p><div class="footer-links"><a href="mailto:hello@snrityastudio.in">hello@snrityastudio.in</a><a href="contact.html">Get in touch ↗</a></div><span class="footer-copy">© 2026 Snritya Dance School</span></footer>
+</body>
+</html>

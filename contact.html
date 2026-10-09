@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f3ec">
+    <meta name="description" content="Ask Snritya Dance School about dance classes and find a trial class that fits.">
+    <title>Contact &amp; Trial Class | Snritya Dance School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+        <a class="brand" href="index.html" aria-label="Snritya Dance School home"><span class="brand-mark" aria-hidden="true">s<span>.</span></span><span class="brand-name">snritya<span>dance school</span></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="classes.html">Classes</a><a href="studio.html">Our studio</a><a href="gallery.html">Gallery</a><a class="nav-cta" href="contact.html" aria-current="page">Book a trial <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main">
+        <section class="page-intro"><p class="eyebrow">Your first step starts here</p><h1>Come say<br><em>hello.</em></h1><p>Curious about a class? Tell us a little and we’ll help you find your feet.</p></section>
+        <section class="faq-contact" id="contact">
+            <div class="faq-column"><p class="eyebrow">A few things you might wonder</p><h2>Good questions.<br><em>Easy answers.</em></h2>
+                <details class="faq-item"><summary>Do I need dance experience?</summary><p>Not one bit. We have beginner-friendly classes across styles, and our teachers are happy to meet you where you are.</p></details>
+                <details class="faq-item"><summary>What should I wear to my first class?</summary><p>Comfortable clothes you can move in and a water bottle. We’ll let you know if a particular class has special footwear or clothing needs.</p></details>
+                <details class="faq-item"><summary>Can I try a class before joining?</summary><p>Absolutely. Tell us what you’re curious about in the form and we’ll help you find a trial class that fits.</p></details>
+                <details class="faq-item"><summary>Where are you located?</summary><p>Send us an enquiry and we’ll share the studio address and class timings with you.</p></details>
+            </div>
+            <div class="contact-column" id="contact-form"><div class="contact-heading"><p class="eyebrow">Your first step starts here</p><h2>Come say<br><em>hello.</em></h2><p>Curious about a class? Tell us a little and we’ll help you find your feet.</p></div>
+                <form class="contact-form">
+                    <div class="form-row"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="What should we call you?" required></div>
+                    <div class="form-row"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+                    <div class="form-row"><label for="interest">I’m curious about</label><select id="interest" name="interest" required><option value="" selected disabled>Choose a dance style</option><option>Kathak</option><option>Hip-hop</option><option>Contemporary</option><option>Salsa</option><option>Bhangra</option><option>Ballet</option><option>Not sure yet</option></select></div>
+                    <div class="form-row"><label for="message">Anything else? <span>(optional)</span></label><textarea id="message" name="message" rows="2" placeholder="Tell us what you’re looking for..."></textarea></div>
+                    <button class="button button-lime" type="submit">Send an enquiry <span aria-hidden="true">↗</span></button>
+                    <p class="form-note" aria-live="polite">We’ll open your email app with your message ready to go.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">s<span>.</span></span><span class="brand-name">snritya<span>dance school</span></span></a><p>Move a little closer to yourself.</p><div class="footer-links"><a href="mailto:hello@snrityastudio.in">hello@snrityastudio.in</a><a href="classes.html">Explore classes ↗</a></div><span class="footer-copy">© 2026 Snritya Dance School</span></footer>
+</body>
+</html>
