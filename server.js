@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.PORT || 3000);
 const siteOrigin = new URL(process.env.SITE_ORIGIN || `http://localhost:${port}`).origin;
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-const bookingRecipient = process.env.BOOKING_TO_EMAIL || 'simranthkur29@gmail.com';
+const bookingRecipient = process.env.BOOKING_TO_EMAIL;
 const bookingStyles = new Set(['Kathak', 'Hip-hop', 'Contemporary', 'Salsa', 'Bhangra', 'Ballet', 'Not sure yet']);
 const rateLimits = new Map();
 const rateWindowMs = 15 * 60 * 1000;
@@ -127,7 +127,7 @@ async function handleBooking(request, response) {
 		return sendJson(response, 400, { message: 'Please check your name, email, class and message.' });
 	}
 
-	if (!resend || !process.env.RESEND_FROM_EMAIL) {
+	if (!resend || !process.env.RESEND_FROM_EMAIL || !bookingRecipient) {
 		return sendJson(response, 503, { message: 'Online enquiries are not configured yet. Please email us directly.' });
 	}
 
@@ -208,5 +208,5 @@ const server = createServer(async (request, response) => {
 
 server.listen(port, process.env.HOST || '127.0.0.1', () => {
 	console.log(`Snritya Dance School is running at http://localhost:${port}`);
-	if (!resend || !process.env.RESEND_FROM_EMAIL) console.log('Add Resend settings to .env to enable booking emails.');
+	if (!resend || !process.env.RESEND_FROM_EMAIL || !bookingRecipient) console.log('Add Resend settings to .env to enable booking emails.');
 });

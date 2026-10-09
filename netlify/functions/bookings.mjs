@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-const recipient = process.env.BOOKING_TO_EMAIL || 'simranthkur29@gmail.com';
+const recipient = process.env.BOOKING_TO_EMAIL;
 const allowedStyles = new Set(['Kathak', 'Hip-hop', 'Contemporary', 'Salsa', 'Bhangra', 'Ballet', 'Not sure yet']);
 const maxBodyBytes = 8192;
 
@@ -107,7 +107,7 @@ export default async (request, context) => {
 	}
 
 	const from = process.env.RESEND_FROM_EMAIL;
-	if (!resend || !from) {
+	if (!resend || !from || !recipient) {
 		return jsonResponse(503, 'Online enquiries are not configured yet. Please email us directly.', { ok: false });
 	}
 
